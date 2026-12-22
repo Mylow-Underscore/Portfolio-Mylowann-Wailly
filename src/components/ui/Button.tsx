@@ -2,27 +2,28 @@
 
 import React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { Loader2 } from 'lucide-react'
 import { cn } from '@/utils/cn'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center font-medium transition-all duration-300 ease-smooth rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed',
+  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400 disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
       variant: {
-        primary: 'bg-primary-500 text-secondary-400 hover:bg-primary-600 focus:ring-accent-500',
-        secondary:
-          'bg-secondary-400 text-primary-500 hover:bg-secondary-500 focus:ring-primary-500',
+        primary:
+          'bg-accent-500 text-primary-950 shadow-[0_8px_30px_-12px_rgba(20,184,166,0.7)] hover:bg-accent-400',
+        gold: 'bg-accent-500 text-primary-950 shadow-gold-glow hover:bg-accent-400',
+        secondary: 'bg-secondary-50 text-primary-950 hover:bg-white',
         outline:
-          'border-2 border-primary-500 text-primary-500 hover:bg-primary-50 focus:ring-primary-500',
-        gold: 'bg-accent-500 text-primary-500 hover:bg-accent-600 focus:ring-accent-500 shadow-gold-glow',
-        ghost: 'text-primary-500 hover:bg-primary-100 focus:ring-primary-500',
-        danger: 'bg-status-error text-white hover:bg-red-700 focus:ring-status-error',
+          'border border-secondary-400/25 text-secondary-100 hover:border-accent-400 hover:text-accent-300',
+        ghost: 'text-secondary-200 hover:bg-secondary-400/10 hover:text-secondary-50',
+        danger: 'bg-status-error text-primary-950 hover:bg-red-400',
       },
       size: {
-        sm: 'px-3 py-2 text-sm gap-2',
-        md: 'px-4 py-2.5 text-base gap-2',
-        lg: 'px-6 py-3 text-lg gap-3',
-        xl: 'px-8 py-4 text-lg gap-3',
+        sm: 'px-3 py-1.5 text-sm',
+        md: 'px-4 py-2.5 text-sm',
+        lg: 'px-6 py-3 text-base',
+        xl: 'px-8 py-4 text-base',
       },
     },
     defaultVariants: {
@@ -47,14 +48,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         {...props}
       >
-        {isLoading ? (
-          <>
-            <span className="animate-spin">⏳</span>
-            {children}
-          </>
-        ) : (
-          children
-        )}
+        {isLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+        {children}
       </button>
     )
   }

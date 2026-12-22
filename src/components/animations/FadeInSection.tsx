@@ -1,7 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'motion/react'
 import React, { useRef } from 'react'
 
 interface FadeInSectionProps {
@@ -21,6 +20,11 @@ export default function FadeInSection({
 }: FadeInSectionProps) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const shouldReduceMotion = useReducedMotion()
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>
+  }
 
   const directionVariants = {
     up: { y: 40 },

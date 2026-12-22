@@ -1,42 +1,64 @@
-import Hero from '@/components/sections/Hero';
-import Services from '@/components/sections/Services';
-import ApplicationMetier from '@/components/sections/ApplicationMetier';
-import PortfolioSection from '@/components/sections/PortfolioSection';
-import Contact from '@/components/sections/Contact';
+import type { Metadata } from 'next'
+import Hero from '@/components/sections/Hero'
+import Services from '@/components/sections/Services'
+import ApplicationMetier from '@/components/sections/ApplicationMetier'
+import PortfolioSection from '@/components/sections/PortfolioSection'
+import Contact from '@/components/sections/Contact'
+import HeroVideo from '@/components/sections/HeroVideo'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { companyInfo } from '@/data/infos'
+import { SITE_URL } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Wyloz Buisness | Wailly Mylowann ; Développeur Web',
-  description:
-    'Découvrez le portfolio de Mylowann Wailly | Wyloz Buisness. Spécialiste en développement Web et référencement SEO, montage PC et solutions Smart Home IoT.',
-  keywords: [
-    'Wailly Mylowann',
-    'Mylowann Wailly',
-    'Wailly',
-    'Mylowann',
-    'Mylow',
-    'Wyloz',
-    'Wyloz Buisness',
-    'Developpeur Web Aude',
-    'Developpeur Montagne Noir',
-    'wailly-mylowann.fr',
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE_URL}/#organization`,
+      name: companyInfo.name,
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo-wlzb-icone.png`,
+      image: `${SITE_URL}/og-image.jpg`,
+      description: companyInfo.description,
+      email: companyInfo.email,
+      telephone: companyInfo.phoneHref,
+      foundingDate: String(companyInfo.founded),
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: companyInfo.locality,
+        addressRegion: companyInfo.region,
+        addressCountry: companyInfo.country,
+      },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Occitanie' },
+      founder: { '@type': 'Person', name: companyInfo.founder },
+      sameAs: Object.values(companyInfo.socials),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: companyInfo.name,
+      inLanguage: 'fr-FR',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
   ],
 }
 
 export default function Home() {
   return (
     <div>
-      <video className="max-md:hidden fixed z-0 md:flex" autoPlay muted loop playsInline>
-        <source src="/hero-bg/hero-bg-3.mp4" type="video/mp4" />
-      </video>
-      <video className="md:hidden fixed z-0 max-md:flex" autoPlay muted loop playsInline>
-        <source src="/hero-bg/hero-bg-portable.mp4" type="video/mp4" />
-      </video>
+      <JsonLd data={jsonLd} />
+      <HeroVideo />
       <div>
-        <Hero></Hero>
-        <Services></Services>
-        <ApplicationMetier></ApplicationMetier>
-        <PortfolioSection></PortfolioSection>
-        <Contact></Contact>
+        <Hero />
+        <Services />
+        <ApplicationMetier />
+        <PortfolioSection />
+        <Contact />
       </div>
     </div>
   )

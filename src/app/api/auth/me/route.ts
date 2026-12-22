@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getSession } from '@/lib/session'
 import { prisma } from '@/lib/prisma'
+import { clientPublicSelect, toPublicClient } from '@/lib/clientPublic'
 
 export async function GET() {
   try {
@@ -12,6 +13,7 @@ export async function GET() {
 
     const client = await prisma.fiche_Client.findUnique({
       where: { id: session.clientId },
+      select: clientPublicSelect,
     })
 
     if (!client) {
@@ -20,18 +22,9 @@ export async function GET() {
     }
 
     return NextResponse.json({
-      client: {
-        id: client.id,
-        code: client.code_Reference,
-        mot_de_passe: client.mot_de_passe,
-        raison_Sociale: client.raison_Sociale,
-        siret: client.siret,
-        tel: client.tel,
-        email: client.email,
-        nomPrenom: client.nom_Prenom,
-        createdAt: client.createdAt,
-      },
+      client: toPublicClient(client),
       isAdmin: session.isAdmin ?? false,
+      isCompta: session.isCompta ?? false,
     })
   } catch (error) {
     console.error('Me error:', error)

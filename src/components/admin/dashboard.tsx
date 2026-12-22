@@ -21,7 +21,6 @@ const C = {
 interface Client {
   id: number
   code: string
-  mot_de_passe: string
   nomPrenom: string
   raison_Sociale: string | null
   siret: string | null
@@ -29,8 +28,6 @@ interface Client {
   email: string | null
   createdAt: string
 }
-
-type Tab = 'dashboard' | 'clients' | 'commandes en ligne' | 'commandes' | 'points'
 
 function StatCard({
   label,
@@ -77,25 +74,18 @@ function StatCard({
 }
 
 export const Dashboard = () => {
-  const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState<Tab>('dashboard')
   const [clients, setClients] = useState<Client[]>([])
-  const [search, setSearch] = useState('')
-  const [statutFilter, setStatutFilter] = useState('tous')
   const router = useRouter()
 
   const fetchData = useCallback(async () => {
-    setLoading(true)
     try {
-      const [cr] = await Promise.all([fetch('/api/clients')])
-      if (cr.ok) {
-        const d = await cr.json()
-        setClients(d.clients ?? [])
+      const response = await fetch('/api/clients')
+      if (response.ok) {
+        const data = await response.json()
+        setClients(data.clients ?? [])
       }
     } catch (error) {
       console.error('Fetch clients error:', error)
-    } finally {
-      setLoading(false)
     }
   }, [])
 
@@ -115,13 +105,6 @@ export const Dashboard = () => {
       })
       .catch(() => router.replace('/login'))
   }, [router, fetchData])
-
-  const formatDate = (d: string) => new Date(d).toLocaleDateString('fr-FR')
-
-  const TABS: { key: Tab; label: string }[] = [
-    { key: 'dashboard', label: 'Dashboard' },
-    { key: 'clients', label: `Clients (${clients.length})` },
-  ]
 
   return (
     <>

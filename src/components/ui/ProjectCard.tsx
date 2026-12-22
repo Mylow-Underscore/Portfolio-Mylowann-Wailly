@@ -1,9 +1,10 @@
 'use client'
 
 import Image from 'next/image'
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import CustomLink from '@/components/ui/Link'
-import { Typography } from '@/components/ui/Typography'
 import { Project } from '@/types/index'
+import { PROJECT_CATEGORY_LABELS } from '@/data/projects'
 import { format } from 'date-fns'
 import { fr } from 'date-fns/locale'
 
@@ -12,101 +13,103 @@ interface ProjectCardProps {
 }
 
 const statusStyles: Record<Project['status'], string> = {
-  'en-cours': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-200',
-  terminé: 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-200',
-  livré: 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200',
+  'en-cours': 'bg-amber-400/10 text-amber-300',
+  terminé: 'bg-emerald-400/10 text-emerald-300',
+  livré: 'bg-accent-500/15 text-accent-300',
+}
+
+const statusLabels: Record<Project['status'], string> = {
+  'en-cours': 'En cours',
+  terminé: 'Terminé',
+  livré: 'Livré',
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div className="rounded-2xl border border-gray-200/50 bg-white/70 p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:bg-white/90 hover:shadow-2xl dark:border-gray-800/50 dark:bg-gray-900/70 dark:hover:bg-gray-900/90">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-secondary-400/10 bg-secondary-400/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/40 hover:shadow-2xl hover:shadow-black/40">
       {project.featured && (
-        <div className="bg-primary-500 absolute top-4 right-4 z-50 rounded-full px-3 py-1 text-xs font-semibold text-white">
-          🔥 En vedette
-        </div>
+        <span className="absolute top-4 left-4 z-10 rounded-full bg-accent-500 px-3 py-1 text-xs font-semibold text-primary-950">
+          En vedette
+        </span>
       )}
 
-      <div className="relative mb-6 h-48 w-full overflow-hidden rounded-xl transition-transform duration-500 group-hover:scale-105">
+      <div className="relative h-48 w-full overflow-hidden">
         <Image
           src={project.image}
           alt={project.title}
-          loading="eager"
-          sizes="( max-width: 768px ) 100vw, ( max-width: 1200px ) 50vw, 33vw"
-          className="object-cover"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
           fill
         />
-        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent opacity-0 transition-opacity group-hover:opacity-100" />
       </div>
 
-      {/* Catégorie */}
-      <Typography variant="body-sm" color="accent" className="mb-2 tracking-wider uppercase">
-        {project.category.replace('-', ' ').toUpperCase()}
-      </Typography>
-
-      {/* Statut */}
-      <div
-        className={`mb-3 inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusStyles[project.status]}`}
-      >
-        {project.status === 'en-cours'
-          ? '⚡ En cours'
-          : project.status === 'terminé'
-            ? '✅ Terminé'
-            : '🚀 Livré'}
-      </div>
-
-      {/* Titre */}
-      <Typography
-        variant="h4"
-        className="group-hover:text-primary-500 mb-3 line-clamp-2 font-bold transition-colors"
-      >
-        {project.title}
-      </Typography>
-
-      {/* Description */}
-      <Typography variant="body-base" color="muted" className="mb-6 line-clamp-3">
-        {project.description}
-      </Typography>
-
-      {/* Technologies */}
-      <div className="mb-6 flex flex-wrap gap-2">
-        {project.technologies.slice(0, 5).map((tech) => (
+      <div className="flex flex-1 flex-col p-6">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold tracking-wider text-accent-400 uppercase">
+            {PROJECT_CATEGORY_LABELS[project.category]}
+          </span>
           <span
-            key={tech}
-            className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${statusStyles[project.status]}`}
           >
-            {tech}
+            {statusLabels[project.status]}
           </span>
-        ))}
-        {project.technologies.length > 5 && (
-          <span className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-500 dark:bg-gray-800">
-            +{project.technologies.length - 5}
-          </span>
-        )}
-      </div>
+        </div>
 
-      {/* Métadonnées */}
-      <div className="mb-4 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-        <span>{format(project.createdAt, 'MMM yyyy', { locale: fr })}</span>
-        {project.clientId && <span>👤 Client #{project.clientId}</span>}
-      </div>
+        <h3 className="font-display mb-2 text-xl font-semibold text-secondary-50 transition-colors group-hover:text-accent-300">
+          {project.title}
+        </h3>
 
-      <CustomLink href={`/portfolio/${project.slug}`}>
-        {project.slug && (
-          <Typography variant="body-sm" className="text-primary">
-            Voir Le Projets en détails
-          </Typography>
-        )}
-      </CustomLink>
+        <p className="mb-5 line-clamp-3 text-sm leading-relaxed text-secondary-200/70">
+          {project.description}
+        </p>
 
-      <CustomLink href={`${project.link}`}>
-        {project.link && (
-          <div className="flex gap-4 border-t border-gray-200 pt-4 dark:border-gray-800">
-            <span className="text-primary-500 flex-1 truncate text-sm font-medium hover:underline">
-              Voir le projet →
+        <div className="mb-5 flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 5).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full border border-secondary-400/10 bg-primary-950/50 px-2.5 py-1 text-xs text-secondary-200/75"
+            >
+              {tech}
             </span>
+          ))}
+          {project.technologies.length > 5 && (
+            <span className="rounded-full border border-secondary-400/10 bg-primary-950/50 px-2.5 py-1 text-xs text-secondary-300/70">
+              +{project.technologies.length - 5}
+            </span>
+          )}
+        </div>
+
+        <div className="mt-auto flex items-center justify-between gap-4 border-t border-secondary-400/10 pt-4">
+          <span className="text-xs text-secondary-300/60">
+            {format(project.createdAt, 'MMM yyyy', { locale: fr })}
+          </span>
+
+          <div className="flex items-center gap-4">
+            {project.link && (
+              <CustomLink
+                href={project.link}
+                className="relative z-10 inline-flex items-center gap-1 text-xs font-medium text-secondary-200 hover:text-accent-300"
+              >
+                Site en ligne
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </CustomLink>
+            )}
+            {project.slug && (
+              <CustomLink
+                href={`/portfolio/${project.slug}`}
+                ariaLabel={`Voir le détail du projet ${project.title}`}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-400 after:absolute after:inset-0 after:content-[''] hover:text-accent-300"
+              >
+                Voir le projet
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </CustomLink>
+            )}
           </div>
-        )}
-      </CustomLink>
-    </div>
+        </div>
+      </div>
+    </article>
   )
 }

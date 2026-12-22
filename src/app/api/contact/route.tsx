@@ -1,37 +1,49 @@
 import { NextResponse } from 'next/server'
 import { sendMail } from '@/lib/mailer'
-import { ContactEmail } from './email-template'
+import { escapeHtml, textField } from '@/lib/escapeHtml'
+import { companyInfo } from '@/data/infos'
+
+const LIMITS = {
+  name: 150,
+  email: 254,
+  phone: 40,
+  sujet: 200,
+  service: 100,
+  message: 5000,
+} as const
 
 export async function POST(request: Request) {
   try {
     const formData = await request.formData()
     const data = Object.fromEntries(formData.entries())
 
-    const { name, email, sujet, phone, service, message } = data
-
-    // Génération du contenu HTML à partir du composant React
-    // Note: Pour simplifier sans moteur de rendu complexe, on peut aussi
-    // passer directement le HTML si le composant est simple,
-    // ou utiliser un rendu minimal. Ici on va construire le HTML manuellement
-    // pour assurer la compatibilité avec Nodemailer.
+    const sujet = textField(data, 'sujet', LIMITS.sujet) || 'Sans sujet'
+    const fields = {
+      name: escapeHtml(textField(data, 'name', LIMITS.name)),
+      email: escapeHtml(textField(data, 'email', LIMITS.email)),
+      phone: escapeHtml(textField(data, 'phone', LIMITS.phone) || 'Non fourni'),
+      sujet: escapeHtml(sujet),
+      service: escapeHtml(textField(data, 'service', LIMITS.service)),
+      message: escapeHtml(textField(data, 'message', LIMITS.message)),
+    }
 
     const htmlContent = `
       <div style="font-family: sans-serif; padding: 20px;">
         <h2>Nouveau message de contact</h2>
-        <p><strong>Nom:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Téléphone:</strong> ${phone || 'Non fourni'}</p>
-        <p><strong>Sujet:</strong> ${sujet}</p>
-        <p><strong>Service:</strong> ${service}</p>
+        <p><strong>Nom:</strong> ${fields.name}</p>
+        <p><strong>Email:</strong> ${fields.email}</p>
+        <p><strong>Téléphone:</strong> ${fields.phone}</p>
+        <p><strong>Sujet:</strong> ${fields.sujet}</p>
+        <p><strong>Service:</strong> ${fields.service}</p>
         <p><strong>Message:</strong></p>
-        <p>${message}</p>
+        <p style="white-space: pre-wrap">${fields.message}</p>
         <hr />
-        <p>Répondre directement : <a href="mailto:portfolio@wailly-mylowann.fr">Cliquer ici</a></p>
+        <p>Répondre directement : <a href="mailto:${fields.email}">${fields.email}</a></p>
       </div>
     `
 
     await sendMail(
-      process.env.EMAIL_RECEIVER || 'wailly.mylowann@hotmail.fr',
+      process.env.EMAIL_RECEIVER || companyInfo.email,
       `Contact: ${sujet}`,
       htmlContent
     )

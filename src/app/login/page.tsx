@@ -24,7 +24,6 @@ export default function LoginPage() {
   const [motDePasse, setMotDePasse] = useState('')
   const [loading, setLoading] = useState(false)
   const [success] = useState(false)
-  const [checking, setChecking] = useState(true)
   const router = useRouter()
 
   useEffect(() => {
@@ -32,7 +31,7 @@ export default function LoginPage() {
       .then((r) => {
         if (r.ok) router.replace('/compte')
       })
-      .finally(() => setChecking(false))
+      .catch(() => undefined)
   }, [router])
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {

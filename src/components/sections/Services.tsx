@@ -1,101 +1,72 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import FadeInSection from '@/components/animations/FadeInSection'
-import Button from '@/components/ui/Button'
 import CustomLink from '@/components/ui/Link'
-import Typography from '@/components/ui/Typography';
-import CustomTransition from '../ui/transition';
+import LazySatellite3D from '@/components/three/LazySatellite3D'
+import { ServiceIcon } from '@/components/ui/ServiceIcon'
+import { services } from '@/data/services'
 
-  const menuApplicationMetier = [
-    {
-      id: "1",
-      label: "De L'idée à la mise en production",
-      description: "Une seule personne pour la conception, le design, le développement, l'hébergement et les évolutions. Ce qui vous fera gagner du temps et de l'argent",
-    },
-    {
-      id: "2",
-      label: "Gestion de stocks et logistique",
-      description: "Optimisez votre chaîne d'approvisionnement avec une solution sur mesure pour suivre vos stocks en temps réel, gérer vos commandes et automatiser vos alertes de réapprovisionnement.",
-    },
-    {
-      id: "3",
-      label: "Système de réservation en ligne",
-      description: "Simplifiez la prise de rendez-vous pour vos clients avec une interface intuitive, une gestion de calendrier dynamique et des notifications automatiques par email ou SMS.",
-    },
-    {
-      id: "4",
-      label: "Plateforme E-commerce sur mesure",
-      description: "Une boutique en ligne unique qui reflète votre identité de marque, avec une expérience utilisateur fluide, un tunnel d'achat optimisé et une intégration complète de vos moyens de paiement.",
-    },
-    {
-      id: "5",
-      label: "Tableau de bord IoT et monitoring",
-      description: "Visualisez et contrôlez vos données en temps réel grâce à des solutions IoT connectées, permettant une surveillance à distance et une analyse prédictive de vos équipements.",
-    },
-  ];
-
-
-export default function HeroSection() {
+export default function Services() {
   return (
-    <section className="text-secondary-400 bg-primary-500 relative z-1 flex min-h-screen items-center overflow-hidden">
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          {/* Left: Text */}
-          <FadeInSection className="space-y-6">
-            <motion.h1
-              className="font-display text-5xl leading-tight font-bold sm:text-6xl lg:text-7xl"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, ease: 'easeOut' }}
-            >
-              Développeur Web & <span className="text-accent-500">UX/UI</span>
-            </motion.h1>
+    <section
+      id="services"
+      aria-labelledby="services-title"
+      className="relative z-10 scroll-mt-16 overflow-hidden bg-primary-950/80 py-24 lg:py-32"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <FadeInSection className="mb-14 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">
+            Services
+          </p>
+          <h2
+            id="services-title"
+            className="font-display text-3xl font-bold tracking-tight text-secondary-50 sm:text-4xl"
+          >
+            Un accompagnement complet, de l&apos;idée à la mise en ligne
+          </h2>
+          <p className="mt-4 text-lg text-secondary-200/75">
+            Du site vitrine à l&apos;application métier sur mesure, en passant par l&apos;IoT et le
+            support informatique.
+          </p>
+        </FadeInSection>
 
-            <motion.p
-              className="text-secondary-200 max-w-lg text-lg sm:text-xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.4, ease: 'easeOut' }}
-            >
-              Services complets en développement web, projets IoT innovants, support informatique et
-              assemblage PC sur mesure.
-            </motion.p>
-
-            <motion.div
-              className="flex flex-wrap gap-4 pt-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.6, ease: 'easeOut' }}
-            >
-              <CustomTransition targetId="portfolio" variant="blue" className="mx-2">
-                  Voir mes Projets
-              </CustomTransition>
-              <CustomTransition targetId="contact" variant="outline" className="mx-2">
-                  Me contacter
-              </CustomTransition>
-            </motion.div>
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+          <FadeInSection className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {services.map((service) => (
+              <article
+                key={service.id}
+                className="flex gap-4 rounded-xl border border-secondary-400/10 bg-secondary-400/[0.03] p-4 transition-colors hover:border-accent-500/30 hover:bg-secondary-400/[0.06]"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-500/10 text-accent-400">
+                  <ServiceIcon id={service.id} className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-display mb-1 text-base font-semibold text-secondary-50">
+                    {service.name}
+                  </h3>
+                  <p className="mb-0 text-sm leading-relaxed text-secondary-200/70">
+                    {service.description}
+                  </p>
+                </div>
+              </article>
+            ))}
           </FadeInSection>
 
-          <motion.div
-            className="relative h-96 lg:h-96"
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.5, delay: 0.4, ease: 'easeOut' }}
-          >
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-gray-300 to-gray-900 opacity-30 blur-sm" />
-            <div className="border-accent-500/30 relative flex h-full items-center justify-center rounded-2xl border">
-              <div className="text-center">
-                <motion.div
-                  animate={{ y: [0, 12, 0] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                >
-                  <p className="mb-4 text-6xl">🚀</p>
-                </motion.div>
-                <p className="text-secondary-200">Solutions techniques sur mesure</p>
-              </div>
+          <FadeInSection className="space-y-6 lg:sticky lg:top-24">
+            <div className="relative h-80 overflow-hidden rounded-2xl border border-accent-500/20 bg-gradient-to-br from-primary-900 via-primary-950 to-black sm:h-96">
+              <LazySatellite3D />
             </div>
-          </motion.div>
+            <div className="rounded-2xl border border-secondary-400/10 bg-secondary-400/[0.03] p-6">
+              <h3 className="font-display mb-2 text-lg font-semibold text-secondary-50">
+                Un besoin précis ?
+              </h3>
+              <p className="mb-4 text-sm text-secondary-200/70">
+                Découvrez le détail des prestations et demandez une proposition adaptée à votre
+                projet.
+              </p>
+              <CustomLink href="/services" variant="primary">
+                Voir tous les services
+              </CustomLink>
+            </div>
+          </FadeInSection>
         </div>
       </div>
     </section>

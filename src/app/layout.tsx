@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
-import Typography from '@/components/ui/Typography'
+import type { Metadata, Viewport } from 'next'
+import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
+import MotionProvider from '@/components/MotionProvider'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import { companyInfo } from '@/data/infos'
+import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo'
 import '@/styles/globals.css'
 import '@/styles/animations.css'
 import '@/styles/typography.css'
-import '@/styles/colors.css'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -20,94 +21,78 @@ const spaceGrotesk = Space_Grotesk({
   display: 'swap',
 })
 
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+})
+
+const defaultTitle = `${SITE_NAME} | Wailly Mylowann — Développeur Web & IoT`
+
 export const metadata: Metadata = {
-  title: 'Wyloz Buisness | Wailly Mylowann ; Développeur Web',
-  description:
-    'Découvrez le portfolio de Mylowann Wailly | Wyloz Buisness. Spécialiste en développement Web et référencement SEO, montage PC et solutions Smart Home IoT.',
-  keywords: [
-    'Wailly Mylowann',
-    'Mylowann Wailly',
-    'Wailly',
-    'Mylowann',
-    'Mylow',
-    'Wyloz',
-    'Wyloz Buisness',
-    'Developpeur Web',
-    'Developpeur Web Aude',
-    'Developpeur Montagne Noir',
-    'wailly-mylowann.fr',
-    'développeur web',
-    'IoT',
-    'informatique',
-    'montage PC',
-    'React',
-    'Next.js',
-    'TypeScript',
-    'SEO',
-    'Referencement',
-    'UI',
-    'UX',
-    'UI/UX',
-    'portfolio',
-    'projets',
-    'montage PC',
-    'PC gamer',
-    'PC sur mesure',
-    'services informatique',
-    'Smart Home',
-    'domotique',
-    'confidentialité',
-    'RGPD',
-    'CGU',
-    'conditions générales',
-    
-  ],
-  authors: [{ name: 'Mylowann Wailly' }],
-  creator: 'Mylowann Wailly',
-  publisher: 'Wyloz Buisness',
-  robots: 'index, follow',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: defaultTitle,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: companyInfo.founder }],
+  creator: companyInfo.founder,
+  publisher: SITE_NAME,
+  manifest: '/site.webmanifest',
+  robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: 'https://wailly-mylowann.fr',
-    siteName: 'Portfolio Dev',
-    title: 'Mylowann Wailly | Portfolio - Developpeur Web & Spécialiste IoT',
-    description: 'Services professionnels en développement web, IoT et support informatique',
+    url: '/',
+    siteName: SITE_NAME,
+    title: defaultTitle,
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
-        url: 'https://wailly-mylowann.fr/og-image.jpg',
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Portfolio',
+        alt: 'Wyloz Buisness — développement web, IoT et informatique',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mylowann Wailly | Portfolio - Developpeur Web & Spécialiste IoT',
-    description: 'Services professionnels en développement web, IoT et support informatique',
-    creator: '@MylowannWailly',
+    title: defaultTitle,
+    description: DEFAULT_DESCRIPTION,
+    images: ['/og-image.jpg'],
   },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#14B8A6',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}
       data-scroll-behavior="smooth"
     >
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#1a1a1a" />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="manifest" href="/site.webmanifest" />
-      </head>
-      <body className="bg-secondary-400 text-primary-500 font-sans">
-        <Header />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+      <body id="top" className="bg-primary-950 font-sans text-secondary-100 antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-accent-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-primary-950"
+        >
+          Aller au contenu
+        </a>
+        <MotionProvider>
+          <Header />
+          <main id="main-content" className="min-h-screen">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   )

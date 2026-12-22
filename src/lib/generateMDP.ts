@@ -1,21 +1,8 @@
-export async function generateMDP(
-  nom: string,
-  prenom: string,
-  raisonSociale: string,
-  siret: string
-): Promise<string> {
-  const array = nom.trim() + siret.trim() + raisonSociale.trim() + prenom.trim()
-  const arrayBuffer = array as string
-  const length = Math.max(16)
+import { randomBytes } from 'node:crypto'
 
-  let password = ''
+const TEMPORARY_PASSWORD_BYTES = 24
 
-  for (let i = 0; i < length; i++) {
-    const randomIndex = Math.floor(Math.random() * arrayBuffer.length)
-    password += arrayBuffer[randomIndex]
-  }
-
-  const result = password as string
-
-  return result
+/** Génère 192 bits d’aléatoire, encodés en 32 caractères compatibles avec une URL. */
+export function generateMDP(): string {
+  return randomBytes(TEMPORARY_PASSWORD_BYTES).toString('base64url')
 }

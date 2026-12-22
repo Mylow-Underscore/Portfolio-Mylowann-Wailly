@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getSession } from '@/lib/session'
 import { prisma } from '@/lib/prisma'
+import { clientPublicSelect, toPublicClient } from '@/lib/clientPublic'
 
 export async function GET() {
   try {
@@ -11,21 +12,12 @@ export async function GET() {
       return NextResponse.json({ error: 'Accès refusé' }, { status: 403 })
     }
     const clients = await prisma.fiche_Client.findMany({
+      select: clientPublicSelect,
       orderBy: { createdAt: 'desc' },
     })
 
     return NextResponse.json({
-      clients: clients.map((c) => ({
-        id: c.id,
-        code: c.code_Reference,
-        mot_de_passe: c.mot_de_passe,
-        raison_Sociale: c.raison_Sociale,
-        siret: c.siret,
-        tel: c.tel,
-        email: c.email,
-        nomPrenom: c.nom_Prenom,
-        createdAt: c.createdAt,
-      })),
+      clients: clients.map(toPublicClient),
     })
   } catch (error) {
     console.error('List clients error:', error)

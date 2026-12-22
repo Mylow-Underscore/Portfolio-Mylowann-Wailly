@@ -1,85 +1,38 @@
-'use client'
+import { ProjectsGrid } from '@/components/sections/ProjectsGrid'
+import { buildMetadata } from '@/lib/seo'
 
-import FadeInSection from '@/components/animations/FadeInSection'
-import { ProjectCard } from '@/components/ui/ProjectCard'
-import Typography from '@/components/ui/Typography'
-import { projects } from '@/data/projects'
-import { ProjectCategory } from '@/types'
-import { useState } from 'react'
+export const metadata = buildMetadata({
+  title: 'Projets & réalisations',
+  description:
+    'Découvrez les réalisations de Wyloz Buisness : développement web, maison connectée IoT, récupération de serveurs et montage PC sur mesure.',
+  path: '/projets',
+})
 
-export default function Home() {
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | 'all'>('all')
-  const [selectedStatus] = useState<string | 'all'>('all')
-
-  const filteredProjects = projects.filter((project) => {
-    const categoryMatch = selectedCategory === 'all' || project.category === selectedCategory
-    const statusMatch = selectedStatus === 'all' || project.status === selectedStatus
-    return categoryMatch && statusMatch
-  })
-
-  const categories: Record<ProjectCategory, number> = {
-    'web-dev': projects.filter((p) => p.category === 'web-dev').length,
-    iot: projects.filter((p) => p.category === 'iot').length,
-    informatique: projects.filter((p) => p.category === 'informatique').length,
-    'montage-pc': projects.filter((p) => p.category === 'montage-pc').length,
-  }
+export default function ProjectsPage() {
   return (
-    <div className="bg-primary-500 relative z-1 min-h-screen px-4 py-20">
+    <section
+      aria-labelledby="projects-page-title"
+      className="relative z-10 bg-primary-950 pt-28 pb-24 lg:pb-32"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <FadeInSection className="mb-16 text-center">
-          <Typography
-            variant="h2"
-            className="font-display text-primary-500 mb-4 text-5xl font-bold"
-          >
+        <div className="mb-14 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">
             Portfolio
-          </Typography>
-          <Typography variant="body-base" className="text-neutral-gray mx-auto max-w-2xl text-lg">
-            Découvrez mes projets récents dans le développement web, l&apos;IoT, l&apos;informatique et le
-            montage PC
-          </Typography>
-        </FadeInSection>
+          </p>
+          <h1
+            id="projects-page-title"
+            className="font-display text-3xl font-bold tracking-tight text-secondary-50 sm:text-4xl md:text-5xl"
+          >
+            Projets &amp; réalisations
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-secondary-200/75">
+            Découvrez mes projets récents dans le développement web, l&apos;IoT, l&apos;informatique
+            et le montage PC.
+          </p>
+        </div>
 
-        <FadeInSection className="text-center">
-          <div className="mb-12 flex flex-wrap justify-center gap-4">
-            {['all' as const, ...(Object.keys(categories) as ProjectCategory[])].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat === 'all' ? 'all' : cat)}
-                className={`rounded-xl px-6 py-2 font-medium transition-all ${
-                  selectedCategory === cat
-                    ? 'bg-primary-500 text-white shadow-lg'
-                    : 'bg-gray-300 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700'
-                }`}
-              >
-                {cat === 'all'
-                  ? 'Tous'
-                  : `${cat.replace('-', ' ').toUpperCase()} (${categories[cat as ProjectCategory]})`}
-              </button>
-            ))}
-          </div>
-        </FadeInSection>
-
-        <FadeInSection className="text-center">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        </FadeInSection>
-
-        <FadeInSection className="text-center">
-          {filteredProjects.length === 0 && (
-            <div className="py-20 text-center">
-              <Typography variant="h3" color="muted" className="mb-4">
-                Aucun projet trouvé
-              </Typography>
-              <Typography variant="body-base" color="muted">
-                Essaie un autre filtre
-              </Typography>
-            </div>
-          )}
-        </FadeInSection>
+        <ProjectsGrid />
       </div>
-    </div>
+    </section>
   )
 }

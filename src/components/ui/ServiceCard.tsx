@@ -1,5 +1,5 @@
 import { Service } from '@/types/service'
-import Typography from '@/components/ui/Typography'
+import { ServiceIcon } from '@/components/ui/ServiceIcon'
 
 interface ServiceCardProps {
   service: Service
@@ -7,16 +7,12 @@ interface ServiceCardProps {
 
 export function ServiceCard({ service }: ServiceCardProps) {
   return (
-    <div className="bg-primary-500bg-white/70 rounded-2xl rounded-lg border border-gray-200/50 p-6 p-8 shadow-md backdrop-blur-sm transition-all transition-shadow duration-500 hover:-translate-y-2 hover:bg-white/90 hover:shadow-2xl hover:shadow-lg dark:border-gray-800/50 dark:bg-gray-900/70 dark:hover:bg-gray-900/90">
-      <Typography variant="h3" className="mb-4 text-center">
-        {service.icon || '🔧'}
-      </Typography>
-      <Typography variant="h3" className="text-primary-700 mb-2 font-semibold">
-        {service.name}
-      </Typography>
-      <Typography variant="body-base" className="mb-4 text-neutral-600">
-        {service.description}
-      </Typography>
-    </div>
+    <article className="flex h-full flex-col rounded-2xl border border-secondary-400/10 bg-secondary-400/[0.04] p-6 transition-colors hover:border-accent-500/40 hover:bg-secondary-400/[0.07]">
+      <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-500/10 text-accent-400">
+        <ServiceIcon id={service.id} className="h-5 w-5" />
+      </div>
+      <h2 className="font-display mb-2 text-lg font-semibold text-secondary-50">{service.name}</h2>
+      <p className="text-sm leading-relaxed text-secondary-200/75">{service.description}</p>
+    </article>
   )
 }

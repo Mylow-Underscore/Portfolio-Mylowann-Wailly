@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Nos cartes de visite | Mylowann Wailly - Wyloz',
-  description: 'Découvrez nos cartes de visite numériques.',
-  keywords: ['Wailly Mylowann', 'Mylowann Wailly', 'Wyloz', 'carte de visite', 'developpeur web'],
-}
+export const metadata: Metadata = buildMetadata({
+  title: 'Ma carte de visite',
+  description: 'Retrouvez la carte de visite numérique de Mylowann Wailly, fondateur de Wyloz Buisness.',
+  path: '/carte-de-visite',
+})
 
 export default function VisitCardLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>

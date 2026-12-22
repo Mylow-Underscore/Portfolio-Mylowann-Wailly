@@ -9,12 +9,12 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, variant = 'default', ...props }, ref) => {
-    const baseStyles = 'rounded-lg p-6 transition-all duration-300'
+    const baseStyles = 'rounded-2xl p-6 transition-all duration-300'
 
     const variantStyles = {
-      default: 'bg-secondary-400 border border-neutral-light shadow-md hover:shadow-lg',
-      elevated: 'bg-secondary-400 shadow-lg hover:shadow-elevated',
-      outlined: 'border-2 border-primary-500 bg-secondary-400 hover:border-accent-500',
+      default: 'border border-secondary-400/10 bg-primary-950/70 shadow-2xl shadow-black/30',
+      elevated: 'bg-secondary-400/[0.06] shadow-2xl shadow-black/40',
+      outlined: 'border border-secondary-400/20 bg-transparent',
     }
 
     return (

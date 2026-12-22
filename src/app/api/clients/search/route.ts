@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSession } from '@/lib/session'
 import { prisma } from '@/lib/prisma'
+import { clientPublicSelect, toPublicClient } from '@/lib/clientPublic'
 
 const DEFAULT_LIMIT = 20
 const MAX_LIMIT = 50
@@ -29,6 +30,7 @@ export async function GET(req: NextRequest) {
 
     const clientId = /^\d+$/.test(query) ? Number(query) : undefined
     const clients = await prisma.fiche_Client.findMany({
+      select: clientPublicSelect,
       where: {
         OR: [
           { nom_Prenom: { contains: query } },
@@ -44,17 +46,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       query,
-      clients: clients.map((client) => ({
-        id: client.id,
-        code: client.code_Reference,
-        mot_de_passe: client.mot_de_passe,
-        raison_Sociale: client.raison_Sociale,
-        siret: client.siret,
-        tel: client.tel,
-        email: client.email,
-        nomPrenom: client.nom_Prenom,
-        createdAt: client.createdAt,
-      })),
+      clients: clients.map(toPublicClient),
     })
   } catch (error) {
     console.error('[RECHERCHE CLIENTS] Erreur :', error)

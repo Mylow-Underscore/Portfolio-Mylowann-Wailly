@@ -1,29 +1,21 @@
 import { prisma } from '@/lib/prisma'
+import { nextClientCode } from '@/lib/clientCode'
 
 export async function generateClientCode(nom: string, prenom: string): Promise<string> {
-  const letterNom = nom.trim()[0].toUpperCase()
-  const letterPrenom = prenom.trim()[0].toUpperCase()
-  const prefix = `${letterNom}${letterPrenom}`
-
-  const lastCodeResult = await prisma.fiche_Client.findFirst({
-    where: { code_Reference: { startsWith: prefix } },
-    orderBy: { code_Reference: 'desc' },
-  })
-
-  let nextNum = '100'.padStart(3, '0')
-
-  if (lastCodeResult?.code_Reference) {
-    const numMatch = lastCodeResult.code_Reference.match(/\d+$/)?.[0]
-
-    if (!numMatch || isNaN(parseInt(numMatch, 10))) {
-      throw new Error(`Expected numeric suffix after "${prefix}" in reference codes`)
-    }
-
-    const lastNumber = parseInt(lastCodeResult.code_Reference.replace(prefix, ''), 10)
-    nextNum = (lastNumber + 1).toString().padStart(3, '0')
-  } else {
-    nextNum = '1'.padStart(3, '0')
+  const letterNom = nom.trim()[0]?.toUpperCase()
+  const letterPrenom = prenom.trim()[0]?.toUpperCase()
+  if (!letterNom || !letterPrenom) {
+    throw new Error('Nom et prénom requis pour générer un code client')
   }
 
-  return `${prefix}${nextNum}`
+  const prefix = `${letterNom}${letterPrenom}`
+  const rows = await prisma.fiche_Client.findMany({
+    where: { code_Reference: { startsWith: prefix } },
+    select: { code_Reference: true },
+  })
+
+  return nextClientCode(
+    prefix,
+    rows.map((row) => row.code_Reference)
+  )
 }

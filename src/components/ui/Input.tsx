@@ -11,37 +11,64 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, helperText, icon, type = 'text', ...props }, ref) => {
+  ({ className, label, error, helperText, icon, type = 'text', id, ...props }, ref) => {
+    const generatedId = React.useId()
+    const inputId = id ?? generatedId
+    const errorId = `${inputId}-error`
+    const helperId = `${inputId}-helper`
+    const describedBy = error ? errorId : helperText ? helperId : undefined
+
     return (
       <div className="w-full">
         {label && (
-          <label className="text-primary-500 mb-2 block text-sm font-medium">
+          <label htmlFor={inputId} className="mb-2 block text-sm font-medium text-secondary-100">
             {label}
-            {props.required && <span className="text-status-error ml-1">*</span>}
+            {props.required && (
+              <span className="ml-1 text-accent-400" aria-hidden="true">
+                *
+              </span>
+            )}
           </label>
         )}
 
         <div className="relative">
-          {icon && <div className="absolute top-1/2 left-3 -translate-y-1/2">{icon}</div>}
+          {icon && (
+            <div
+              className="absolute top-1/2 left-3 -translate-y-1/2 text-secondary-300"
+              aria-hidden="true"
+            >
+              {icon}
+            </div>
+          )}
 
           <input
+            id={inputId}
             type={type}
             className={cn(
-              'bg-secondary-400 border-neutral-light w-full rounded-lg border-2 px-4 py-2.5',
-              'text-primary-500 placeholder:text-neutral-gray',
-              'focus:border-accent-500 focus:ring-accent-500/20 focus:ring-2 focus:outline-none',
-              'transition-colors duration-300',
+              'w-full rounded-lg border border-secondary-400/15 bg-primary-950/60 px-4 py-2.5',
+              'text-secondary-50 placeholder:text-secondary-300/45',
+              'transition-colors focus:border-accent-400 focus:ring-2 focus:ring-accent-500/20 focus:outline-none',
               icon && 'pl-10',
-              error && 'border-status-error focus:border-status-error',
+              error && 'border-red-400 focus:border-red-400',
               className
             )}
             ref={ref}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy}
             {...props}
           />
         </div>
 
-        {error && <p className="text-status-error mt-2 text-sm">{error}</p>}
-        {helperText && <p className="text-neutral-gray mt-2 text-sm">{helperText}</p>}
+        {error && (
+          <p id={errorId} role="alert" className="mt-2 text-sm text-red-400">
+            {error}
+          </p>
+        )}
+        {!error && helperText && (
+          <p id={helperId} className="mt-2 text-sm text-secondary-300/70">
+            {helperText}
+          </p>
+        )}
       </div>
     )
   }

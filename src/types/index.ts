@@ -30,12 +30,19 @@ export interface RegisterCredentials {
 export type ProjectCategory = 'web-dev' | 'iot' | 'informatique' | 'montage-pc'
 export type ProjectStatus = 'en-cours' | 'terminé' | 'livré'
 
+export interface ProjectDetailContent {
+  context: string
+  steps: string[]
+  result: string
+}
+
 export interface Project {
   id: string
   title: string
   slug?: string
   description: string
   content?: string
+  details?: ProjectDetailContent
   image: string
   images?: string[]
   technologies: string[]

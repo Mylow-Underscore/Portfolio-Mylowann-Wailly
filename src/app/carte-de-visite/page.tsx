@@ -4,12 +4,14 @@ import { Container } from '@/components/ui/Container'
 import VisitCard from '@/components/animations/AnimatedCard'
 import CustomLink from '@/components/ui/Link'
 import Typography from '@/components/ui/Typography'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
+import Image from 'next/image'
+import { companyInfo } from '@/data/infos'
 
 export default function VisitCardPage() {
   return (
-    <Container className="space-y-30">
-      <Typography variant="h1" className="text-primary-700 mb-12 text-4xl font-bold">
+    <Container className="space-y-30 pt-28">
+      <Typography variant="h1" className="mb-12 text-4xl font-bold">
         Ma carte de visite
       </Typography>
       <Container>
@@ -26,25 +28,29 @@ export default function VisitCardPage() {
           transition={{ duration: 8, repeat: Infinity }}
         >
           <VisitCard className="visitcard h-96 w-80 cursor-pointer">
-            <img
+            <Image
               src="/card/verso.png"
               alt="Verso de la carte de visite"
+              width={320}
+              height={384}
+              sizes="320px"
               className="imgverso h-full w-full rounded-2xl object-cover"
             />
-            <img
+            <Image
               src="/card/recto.png"
               alt="Recto de la carte de visite"
+              width={320}
+              height={384}
+              sizes="320px"
               className="imgrecto h-full w-full rounded-2xl object-cover"
             />
             <div className="p-6">
-              <Typography variant="h2" className="text-primary-700 mb-4 text-2xl font-bold">
+              <Typography variant="h2" className="mb-4 text-2xl font-bold">
                 Mylowann Wailly
               </Typography>
-              <Typography className="text-gray-600">Entrepreneur & Développeur Web</Typography>
-              <Typography className="text-gray-600">
-                <CustomLink href="mailto:portfolio@wailly-mylowann.fr">
-                  portfolio@wailly-mylowann.fr
-                </CustomLink>
+              <Typography className="text-secondary-200">Entrepreneur & Développeur Web</Typography>
+              <Typography className="text-secondary-200">
+                <CustomLink href={`mailto:${companyInfo.email}`}>{companyInfo.email}</CustomLink>
               </Typography>
             </div>
           </VisitCard>

@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useRouter } from 'next/navigation'
-import CustomLink from '@/components/ui/Link'
 
 const C = {
   black: '#000000',
@@ -33,12 +32,8 @@ interface ClientData {
 
 export default function ComptePage() {
   const [client, setClient] = useState<ClientData | null>(null)
-  const [isAdmin, setIsAdmin] = useState(false)
-  const [isCompta, setIsCompta] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [loggingOut, setLoggingOut] = useState(false)
-  const [activeTab, setActiveTab] = useState<'infos' | 'commandes' | 'fidelite'>('infos')
-  const [copied, setCopied] = useState(false)
+  const activeTab = 'infos'
   const router = useRouter()
 
   useEffect(() => {
@@ -50,26 +45,11 @@ export default function ComptePage() {
         }
         const d = await r.json()
         setClient(d.client)
-        setIsAdmin(d.isAdmin)
-        setIsCompta(d.isCompta)
       }),
     ])
       .catch(() => router.replace('/login'))
       .finally(() => setLoading(false))
   }, [router])
-
-  const handleLogout = async () => {
-    setLoggingOut(true)
-    await fetch('/api/auth/logout', { method: 'POST' })
-    router.push('/login')
-  }
-
-  const copyCode = () => {
-    if (!client) return
-    navigator.clipboard.writeText(client.code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
 
   const getInitials = (n: string) =>
     n
@@ -80,7 +60,6 @@ export default function ComptePage() {
       .slice(0, 2)
   const formatDate = (d: string) =>
     new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-  const formatDateShort = (d: string) => new Date(d).toLocaleDateString('fr-FR')
 
   if (loading) {
     return (

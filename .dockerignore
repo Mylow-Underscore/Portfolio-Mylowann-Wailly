@@ -6,3 +6,10 @@ README.md
 .next
 .git
 *.pem
+.env
+.env.*
+.graphify
+.engram
+coverage
+playwright-report
+test-results

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" width="1600" height="640" role="img" aria-label="Logo WLZB — circuit imprimé">
+  <defs>
+    <clipPath id="board"><rect width="1600" height="640" rx="36" /></clipPath>
+    <linearGradient id="copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCE6A0" />
+      <stop offset="0.5" stop-color="#E7B54E" />
+      <stop offset="1" stop-color="#C68F2F" />
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#board)">
+    <rect width="1600" height="640" fill="#0A2A20" />
+    <rect x="8" y="8" width="1584" height="624" rx="30" fill="none" stroke="#16553F" stroke-width="3" />
+    <g fill="none" stroke="#1E725B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 80 120 L 240 120 L 300 180 L 360 180" />
+    <path d="M 80 520 L 220 520 L 280 460 L 280 400" />
+    <path d="M 140 320 L 300 320 L 340 280" />
+    <path d="M 80 220 L 160 220 L 210 270" />
+    <path d="M 560 70 L 680 70 L 730 120 L 870 120 L 920 70 L 1040 70" />
+    <path d="M 620 575 L 760 575 L 800 535 L 900 535" />
+    <path d="M 1520 120 L 1400 120 L 1340 180 L 1260 180" />
+    <path d="M 1520 520 L 1380 520 L 1320 460 L 1320 390" />
+    <path d="M 1460 320 L 1300 320 L 1260 360" />
+    <path d="M 1520 220 L 1440 220 L 1390 270" />
+    </g>
+    <g>
+    <circle cx="80" cy="120" r="15" fill="#E3B24C" /><circle cx="80" cy="120" r="6.5" fill="#0A2A20" />
+    <circle cx="360" cy="180" r="15" fill="#E3B24C" /><circle cx="360" cy="180" r="6.5" fill="#0A2A20" />
+    <circle cx="80" cy="520" r="15" fill="#E3B24C" /><circle cx="80" cy="520" r="6.5" fill="#0A2A20" />
+    <circle cx="280" cy="400" r="15" fill="#E3B24C" /><circle cx="280" cy="400" r="6.5" fill="#0A2A20" />
+    <circle cx="140" cy="320" r="15" fill="#E3B24C" /><circle cx="140" cy="320" r="6.5" fill="#0A2A20" />
+    <circle cx="340" cy="280" r="15" fill="#E3B24C" /><circle cx="340" cy="280" r="6.5" fill="#0A2A20" />
+    <circle cx="80" cy="220" r="15" fill="#E3B24C" /><circle cx="80" cy="220" r="6.5" fill="#0A2A20" />
+    <circle cx="210" cy="270" r="15" fill="#E3B24C" /><circle cx="210" cy="270" r="6.5" fill="#0A2A20" />
+    <circle cx="560" cy="70" r="15" fill="#E3B24C" /><circle cx="560" cy="70" r="6.5" fill="#0A2A20" />
+    <circle cx="1040" cy="70" r="15" fill="#E3B24C" /><circle cx="1040" cy="70" r="6.5" fill="#0A2A20" />
+    <circle cx="620" cy="575" r="15" fill="#E3B24C" /><circle cx="620" cy="575" r="6.5" fill="#0A2A20" />
+    <circle cx="900" cy="535" r="15" fill="#E3B24C" /><circle cx="900" cy="535" r="6.5" fill="#0A2A20" />
+    <circle cx="1520" cy="120" r="15" fill="#E3B24C" /><circle cx="1520" cy="120" r="6.5" fill="#0A2A20" />
+    <circle cx="1260" cy="180" r="15" fill="#E3B24C" /><circle cx="1260" cy="180" r="6.5" fill="#0A2A20" />
+    <circle cx="1520" cy="520" r="15" fill="#E3B24C" /><circle cx="1520" cy="520" r="6.5" fill="#0A2A20" />
+    <circle cx="1320" cy="390" r="15" fill="#E3B24C" /><circle cx="1320" cy="390" r="6.5" fill="#0A2A20" />
+    <circle cx="1460" cy="320" r="15" fill="#E3B24C" /><circle cx="1460" cy="320" r="6.5" fill="#0A2A20" />
+    <circle cx="1260" cy="360" r="15" fill="#E3B24C" /><circle cx="1260" cy="360" r="6.5" fill="#0A2A20" />
+    <circle cx="1520" cy="220" r="15" fill="#E3B24C" /><circle cx="1520" cy="220" r="6.5" fill="#0A2A20" />
+    <circle cx="1390" cy="270" r="15" fill="#E3B24C" /><circle cx="1390" cy="270" r="6.5" fill="#0A2A20" />
+    <circle cx="465" cy="108" r="9" fill="#0A2A20" stroke="#E3B24C" stroke-width="4" />
+    <circle cx="1135" cy="108" r="9" fill="#0A2A20" stroke="#E3B24C" stroke-width="4" />
+    <circle cx="470" cy="545" r="9" fill="#0A2A20" stroke="#E3B24C" stroke-width="4" />
+    <circle cx="1140" cy="535" r="9" fill="#0A2A20" stroke="#E3B24C" stroke-width="4" />
+    </g>
+    <path d="M 695 480 L 905 480" fill="none" stroke="#E3B24C" stroke-width="6" stroke-linecap="round" />
+    <circle cx="695" cy="480" r="13" fill="#E3B24C" /><circle cx="695" cy="480" r="5.5" fill="#0A2A20" />
+    <circle cx="905" cy="480" r="13" fill="#E3B24C" /><circle cx="905" cy="480" r="5.5" fill="#0A2A20" />
+    <g>
+      <path transform="translate(443.47 410.00) scale(0.257143 -0.257143)" d="M122 0L30 700L161 700L229 92L247 92L335 700L563 700L651 92L669 92L737 700L868 700L776 0L548 0L458 622L440 622L350 0Z" fill="url(#copper)" />
+      <path transform="translate(683.39 410.00) scale(0.257143 -0.257143)" d="M66 0L66 700L198 700L198 120L518 120L518 0Z" fill="url(#copper)" />
+      <path transform="translate(831.76 410.00) scale(0.257143 -0.257143)" d="M46 0L46 168L392 566L392 582L56 582L56 700L530 700L530 532L184 134L184 118L532 118L532 0Z" fill="url(#copper)" />
+      <path transform="translate(988.87 410.00) scale(0.257143 -0.257143)" d="M46 0L46 116L138 116L138 584L46 584L46 700L406 700Q470 700 517.5 678.5Q565 657 591.5 617.5Q618 578 618 523L618 513Q618 465 600 434.5Q582 404 557.5 387.5Q533 371 511 364L511 346Q533 340 559 323.5Q585 307 603.5 276Q622 245 622 195L622 185Q622 127 595 85.5Q568 44 520.5 22Q473 0 410 0ZM270 120L394 120Q437 120 463.5 141Q490 162 490 201L490 211Q490 250 464 271Q438 292 394 292L270 292ZM270 412L392 412Q433 412 459.5 433Q486 454 486 491L486 501Q486 539 460 559.5Q434 580 392 580L270 580Z" fill="url(#copper)" />
+    </g>
+  </g>
+  <circle cx="56" cy="56" r="17" fill="#0A2A20" stroke="#E3B24C" stroke-width="5" /><circle cx="56" cy="56" r="7" fill="#04120D" />
+  <circle cx="1544" cy="56" r="17" fill="#0A2A20" stroke="#E3B24C" stroke-width="5" /><circle cx="1544" cy="56" r="7" fill="#04120D" />
+  <circle cx="56" cy="584" r="17" fill="#0A2A20" stroke="#E3B24C" stroke-width="5" /><circle cx="56" cy="584" r="7" fill="#04120D" />
+  <circle cx="1544" cy="584" r="17" fill="#0A2A20" stroke="#E3B24C" stroke-width="5" /><circle cx="1544" cy="584" r="7" fill="#04120D" />
+  <rect x="8" y="8" width="1584" height="624" rx="30" fill="none" stroke="#16553F" stroke-width="3" />
+</svg>

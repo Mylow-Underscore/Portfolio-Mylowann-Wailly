@@ -71,11 +71,11 @@ export default function AdminPage() {
 
   return (
     <div
-      className="bg-background h-screen"
+      className="bg-primary-950 min-h-screen"
       style={{ fontFamily: "'Helvetica Neue', Arial, sans-serif" }}
     >
       <nav
-        className="bg-primary-500 sticky top-0 z-100 justify-end"
+        className="bg-primary-900 sticky top-0 z-50 justify-end"
         style={{
           backdropFilter: 'blur(12px)',
           borderBottom: `1px solid ${C.border}`,

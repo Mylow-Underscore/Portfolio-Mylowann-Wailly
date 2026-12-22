@@ -1,237 +1,217 @@
 'use client'
 
-import React, { useState, useEffect } from "react";
-import { useRouter } from 'next/navigation'
-import {
-  motion,
-  animate,
-  AnimatePresence,
-  useScroll,
-  useTransform,
-  delay,
-} from "motion/react";
-import { usePathname } from 'next/navigation'
-
-import Button from '@/components/ui/Button'
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
-import CustomLink from "@/components/ui/Link";
-import CustomTransition from "@/components/ui/transition";
+import { cn } from '@/utils/cn'
 
+const NAV_ITEMS = [
+  { label: 'Accueil', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Projets', href: '/projets' },
+  { label: 'Contact', href: '/#contact' },
+]
 
-interface ClientData {
-  id: number
-  code: string
-  nomPrenom: string
-  raison_Sociale: string | null
-  siret: string | null
-  facturation: string | null
-  tel: string | null
-  email: string | null
-  createdAt: string
+const LOGIN_ITEM = { label: 'Espace client', href: '/login' }
+
+function isActivePath(pathname: string, href: string) {
+  if (href === '/') return pathname === '/'
+  if (href === '/#contact') return false
+  if (href === '/projets') return pathname === '/projets' || pathname.startsWith('/portfolio/')
+  return pathname === href || pathname.startsWith(`${href}/`)
 }
 
 export default function Header() {
-  const [client, setClient] = useState<ClientData | null>(null)
-  const [scrolled, setScrolled]     = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isAdmin, setIsAdmin] = useState(false)
-  const [isCompta, setIsCompta] = useState(false)
-  const [loading, setLoading] = useState(true)
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null)
+  const [adminPath, setAdminPath] = useState<string | null>(null)
   const [loggingOut, setLoggingOut] = useState(false)
   const router = useRouter()
-  const pathname = usePathname();
-  
+  const pathname = usePathname()
+  const isComptePage = pathname === '/compte'
+  const isAdmin = isComptePage && adminPath === pathname
+  const isMobileMenuOpen = mobileMenuPath === pathname
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-    Promise.all([
-      fetch('/api/auth/me').then(async (r) => {
-        
-        const d = await r.json()
-        setClient(d.client)
-        setIsAdmin(d.isAdmin)
-        setIsCompta(d.isCompta)
-      }),
-    ])
-      .catch(() => router.replace('/login'))
-      .finally(() => setLoading(false))
-      
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [router])
+  useEffect(() => {
+    if (!isComptePage) return
+
+    let active = true
+    fetch('/api/auth/me')
+      .then(async (response) => {
+        if (!active) return
+        if (!response.ok) {
+          setAdminPath(null)
+          return
+        }
+
+        const data = await response.json()
+        if (active) setAdminPath(data.isAdmin ? pathname : null)
+      })
+      .catch(() => {
+        if (active) setAdminPath(null)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [isComptePage, pathname])
 
   const handleLogout = async () => {
     setLoggingOut(true)
-    await fetch('/api/auth/logout', { method: 'POST' })
-    router.push('/login')
+    try {
+      const response = await fetch('/api/auth/logout', { method: 'POST' })
+      if (response.ok) router.push('/login')
+    } catch {
+      setLoggingOut(false)
+      return
+    }
+    setLoggingOut(false)
   }
 
-  const isHomePage = pathname === '/';
-  const isComptePage = pathname === '/compte';
-
-  const menuItemsSCrolled = [
-    { label: 'Accueil', targetId: 'hero' },
-    { label: 'Portfolio', targetId: 'portfolio' },
-    { label: 'Contact', targetId: 'contact' },
-  ]
-
-  const menuItemsLinked = [
-    { label: 'Login', href: '/login' },
-  ]
-
-  const homeLink = !isHomePage ? [
-    { label: 'Accueil', href: '/' },
-  ] : [];
+  const accountLinks = isComptePage && (
+    <div className="flex items-center gap-1">
+      {isAdmin && (
+        <Link
+          href="/admin"
+          className="rounded-lg px-3 py-1.5 text-sm font-medium text-accent-400 transition-colors hover:text-accent-300"
+        >
+          Admin
+        </Link>
+      )}
+      <button
+        type="button"
+        onClick={handleLogout}
+        disabled={loggingOut}
+        className="rounded-lg px-3 py-1.5 text-sm font-medium text-secondary-200 transition-colors hover:bg-secondary-400/10 hover:text-secondary-50 disabled:opacity-50"
+      >
+        {loggingOut ? '…' : 'Déconnexion'}
+      </button>
+    </div>
+  )
 
   return (
-    <header className={`fixed top-0 left-0 right-0 transition-all duration-300 ${scrolled ? "backdrop-blur-md border-b border-[#EDE8DB]" : "bg-transparent"} sticky top-0 z-100`}>
-      <motion.nav
-        className={`z-100 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4`}
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 0.92 }}
-        transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        scrolled || isMobileMenuOpen
+          ? 'border-b border-secondary-400/10 bg-primary-950/85 backdrop-blur-md'
+          : 'border-b border-transparent bg-transparent'
+      )}
+    >
+      <nav
+        className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        aria-label="Navigation principale"
       >
-        <div className="z-50 flex items-center justify-between">
-          <CustomLink href="/" variant="blue" className="z-50 hover:text-accent-500 transition-colors">
-            <button className="font-display text-xl font-bold">Wyloz Buisness</button>
-          </CustomLink>
+        <Link
+          href="/"
+          className="flex items-center gap-2.5"
+          aria-label="Wyloz Buisness — Accueil"
+        >
+          <Image
+            src="/logo-wlzb-icone.svg"
+            alt=""
+            width={540}
+            height={684}
+            priority
+            className="h-9 w-auto"
+          />
+          <span className="font-display text-lg font-bold text-secondary-50">Wyloz Buisness</span>
+        </Link>
 
-          <div className="items-center justify-between max-md:hidden md:flex">
-            {isHomePage ? (
-              <div>
-                {menuItemsSCrolled.map((item) => (
-                    <CustomTransition key={item.targetId} targetId={item.targetId} className="mx-2">
-                      {item.label}
-                    </CustomTransition>
-                ))}
-                {menuItemsLinked.map((item) => (
-                    <CustomTransition key={item.href} href={item.href} variant="outline" className="mx-2">
-                      {item.label}
-                    </CustomTransition>
-                ))}
-                {homeLink.length > 0 && homeLink.map((item) => (
-                    <CustomTransition key={item.href} href={item.href} variant="outline" className="mx-2">
-                      {item.label}
-                    </CustomTransition>
-                ))}
-              </div>
-              ) : (
-                <div>
-                  {homeLink.map((item) => (
-                    <CustomLink key={item.href} href={item.href} variant="outline">
-                      {item.label}
-                    </CustomLink>
-                  ))}
-                </div>
-              )}
+        <div className="hidden items-center gap-2 md:flex">
+          <nav aria-label="Pages du site" className="flex items-center gap-1">
+            {NAV_ITEMS.map((item) => {
+              const active = isActivePath(pathname, item.href)
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'relative rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-secondary-50',
+                    active
+                      ? 'text-accent-400 after:absolute after:right-3 after:bottom-0.5 after:left-3 after:h-0.5 after:rounded-full after:bg-accent-500'
+                      : 'text-secondary-200'
+                  )}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
+          </nav>
+          <Link
+            href={LOGIN_ITEM.href}
+            className="ml-2 rounded-lg border border-secondary-400/25 px-4 py-2 text-sm font-semibold text-secondary-100 transition-colors hover:border-accent-400 hover:text-accent-300"
+          >
+            {LOGIN_ITEM.label}
+          </Link>
+          {accountLinks}
+        </div>
 
-              {isComptePage ? (
-                <div className="mx-1" style={{ display: 'flex', alignItems: 'center' }}>
-                  {isAdmin && <CustomLink href="/admin">Admin ⚙</CustomLink>}
-                  {isCompta && <CustomLink href="/compta">Compta 💰</CustomLink>}
-                  <motion.button
-                    onClick={handleLogout}
-                    disabled={loggingOut}
-                    whileTap={{ scale: 0.97 }}
-                    style={{
-                      background: 'transparent',
-                      padding: '7px 16px',
-                      fontSize: 11,
-                      fontWeight: 700,
-                      letterSpacing: '0.1em',
-                      textTransform: 'uppercase',
-                      cursor: 'pointer',
-                      fontFamily: 'inherit',
-                    }}
-                  >
-                    {loggingOut ? '…' : 'Déconnexion'}
-                  </motion.button>
-                </div>
-              ) : (
-                <div className="mx-1" style={{ display: 'flex', alignItems: 'center' }}>
-                  
-                </div>
-              )}
-          </div>
-
-          <div className="max-md:flex md:hidden items-center">
-            {menuItemsLinked.map((item) => (
-              <CustomLink key={item.href} href={item.href} variant="outline" className="mx-4">
-                {item.label}
-              </CustomLink>
-            ))}
-
-            {isComptePage ? (
-                <div className="mx-1" style={{ display: 'flex', alignItems: 'center' }}>
-                  {isAdmin && <CustomLink href="/admin">Admin ⚙</CustomLink>}
-                  {isCompta && <CustomLink href="/compta">Compta 💰</CustomLink>}
-                  <motion.button
-                    onClick={handleLogout}
-                    disabled={loggingOut}
-                    whileTap={{ scale: 0.97 }}
-                    style={{
-                      background: 'transparent',
-                      padding: '7px 16px',
-                      fontSize: 11,
-                      fontWeight: 700,
-                      letterSpacing: '0.1em',
-                      textTransform: 'uppercase',
-                      cursor: 'pointer',
-                      fontFamily: 'inherit',
-                    }}
-                  >
-                    {loggingOut ? '…' : 'Déconnexion'}
-                  </motion.button>
-                </div>
-              ) : (
-                <div className="mx-1" style={{ display: 'flex', alignItems: 'center' }}>
-                  
-                </div>
-              )}
-
-            {isHomePage ? (
-              <Button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-              </Button>
-            ) : (
-              <div className="">
-                {homeLink.map((item) => (
-                  <CustomLink key={item.href} href={item.href} variant="outline">
-                    {item.label}
-                  </CustomLink>
-                ))}
-              </div>
-            )}
-          </div>
-
-
+        <div className="flex items-center gap-2 md:hidden">
+          <Link
+            href={LOGIN_ITEM.href}
+            className="rounded-lg border border-secondary-400/25 px-3 py-1.5 text-sm font-semibold text-secondary-100 transition-colors hover:border-accent-400 hover:text-accent-300"
+          >
+            {LOGIN_ITEM.label}
+          </Link>
+          {accountLinks}
+          <button
+            type="button"
+            onClick={() => setMobileMenuPath(isMobileMenuOpen ? null : pathname)}
+            aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-secondary-100 transition-colors hover:bg-secondary-400/10"
+          >
+            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
 
         {isMobileMenuOpen && (
-          <div className="grid grid-cols-1 mt-4 space-y-4 pb-4 md:hidden">
-            {menuItemsSCrolled.map((item) => (
-                <CustomTransition key={item.targetId} targetId={item.targetId} >
-                  {item.label}
-                </CustomTransition>
-            ))}
-
-            <hr className="border-primary-400" />
-
-            {menuItemsLinked.map((item) => (
-                <CustomTransition key={item.href} href={item.href} >
-                  {item.label}
-                </CustomTransition>
-            ))}
-
-            {homeLink.length > 0 && homeLink.map((item) => (
-                <CustomTransition key={item.href} href={item.href} >
-                  {item.label}
-                </CustomTransition>
-            ))}
+          <div
+            id="mobile-navigation"
+            className="absolute inset-x-4 top-[calc(100%+0.5rem)] rounded-2xl border border-secondary-400/10 bg-primary-950/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-md md:hidden"
+            onClick={() => setMobileMenuPath(null)}
+          >
+            <nav aria-label="Pages du site (mobile)" className="flex flex-col">
+              {NAV_ITEMS.map((item) => {
+                const active = isActivePath(pathname, item.href)
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                      active
+                        ? 'bg-accent-500/10 text-accent-300'
+                        : 'text-secondary-200 hover:bg-secondary-400/5 hover:text-secondary-50'
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
+              <Link
+                href={LOGIN_ITEM.href}
+                className="mt-1 rounded-lg border-t border-secondary-400/10 px-3 pt-3 pb-1 text-sm font-medium text-secondary-200 hover:text-secondary-50"
+              >
+                {LOGIN_ITEM.label}
+              </Link>
+            </nav>
           </div>
         )}
-      </motion.nav>
+      </nav>
     </header>
   )
 }

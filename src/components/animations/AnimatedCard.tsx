@@ -127,7 +127,7 @@ function AnimatedCard({
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         style={cardStyle}
-        className="bgcard-primary-500 relative overflow-hidden rounded-2xl"
+        className="bg-primary-900 relative overflow-hidden rounded-2xl"
         role="img"
         tabIndex={0}
         onFocus={handleMouseEnter}

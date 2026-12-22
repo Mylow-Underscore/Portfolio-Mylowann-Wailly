@@ -23,6 +23,7 @@ interface TypographyProps {
   children: ReactNode
   variant?: TypographyVariant
   as?: HTMLElement
+  id?: string
   color?: 'primary' | 'secondary' | 'accent' | 'muted' | 'danger' | 'success' | 'warning'
   align?: 'left' | 'center' | 'right' | 'justify'
   className?: string
@@ -33,27 +34,25 @@ interface TypographyProps {
   italic?: boolean
   bold?: boolean
   underline?: boolean
-  mt?: number // margin-top
-  mb?: number // margin-bottom
-  mx?: number // margin-x
-  px?: number // padding-x
+  mt?: number
+  mb?: number
+  mx?: number
+  px?: number
 }
 
-
 const variantStyles: Record<TypographyVariant, string> = {
-  h1: 'text-4xl md:text-5xl font-bold leading-tight tracking-tight',
-  h2: 'text-3xl md:text-4xl font-bold leading-snug tracking-tight',
-  h3: 'text-2xl md:text-3xl font-semibold leading-snug',
-  h4: 'text-xl md:text-2xl font-semibold leading-normal',
-  h5: 'text-lg md:text-xl font-semibold',
-  h6: 'text-base md:text-lg font-semibold',
+  h1: 'font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl',
+  h2: 'font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl',
+  h3: 'font-display text-2xl font-semibold leading-snug md:text-3xl',
+  h4: 'font-display text-xl font-semibold leading-normal md:text-2xl',
+  h5: 'font-display text-lg font-semibold leading-snug md:text-xl',
+  h6: 'font-display text-base font-semibold md:text-lg',
   'body-lg': 'text-lg leading-relaxed',
   'body-base': 'text-base leading-relaxed',
   'body-sm': 'text-sm leading-normal',
-  caption: 'text-xs md:text-sm leading-normal text-gray-600 dark:text-gray-400',
-  quote: 'text-lg md:text-xl italic leading-relaxed border-l-4 border-accent-500 pl-4',
+  caption: 'text-xs leading-normal md:text-sm',
+  quote: 'border-accent-500 border-l-4 pl-4 text-lg italic leading-relaxed md:text-xl',
 }
-
 
 const variantToElement: Record<TypographyVariant, HTMLElement> = {
   h1: 'h1',
@@ -69,30 +68,28 @@ const variantToElement: Record<TypographyVariant, HTMLElement> = {
   quote: 'blockquote',
 }
 
-
-const colorStyles: Record<string, string> = {
-  primary: 'text-primary-500 dark:text-primary-400',
-  secondary: 'text-secondary-500 dark:text-secondary-400',
-  accent: 'text-accent-500 dark:text-accent-400',
-  muted: 'text-gray-600 dark:text-gray-400',
-  danger: 'text-red-500 dark:text-red-400',
-  success: 'text-green-500 dark:text-green-400',
-  warning: 'text-yellow-500 dark:text-yellow-400',
+const colorStyles: Record<NonNullable<TypographyProps['color']>, string> = {
+  primary: 'text-primary-500',
+  secondary: 'text-secondary-100',
+  accent: 'text-accent-400',
+  muted: 'text-secondary-200/75',
+  danger: 'text-red-400',
+  success: 'text-accent-300',
+  warning: 'text-amber-300',
 }
 
-
-const alignStyles: Record<string, string> = {
+const alignStyles: Record<NonNullable<TypographyProps['align']>, string> = {
   left: 'text-left',
   center: 'text-center',
   right: 'text-right',
   justify: 'text-justify',
 }
 
-
 export function Typography({
   children,
   variant = 'body-base',
   as,
+  id,
   color,
   align = 'left',
   className,
@@ -120,7 +117,6 @@ export function Typography({
     italic && 'italic',
     bold && 'font-bold',
     underline && 'underline',
-    truncate && `line-clamp-${truncate}`,
     mt !== undefined && `mt-${mt}`,
     mb !== undefined && `mb-${mb}`,
     mx !== undefined && `mx-${mx}`,
@@ -128,7 +124,15 @@ export function Typography({
     className
   )
 
-  return <Component className={classes}>{children}</Component>
+  const style = truncate
+    ? ({ WebkitLineClamp: truncate, display: '-webkit-box', WebkitBoxOrient: 'vertical', overflow: 'hidden' } as const)
+    : undefined
+
+  return (
+    <Component id={id} className={classes} style={style}>
+      {children}
+    </Component>
+  )
 }
 
 export default Typography
