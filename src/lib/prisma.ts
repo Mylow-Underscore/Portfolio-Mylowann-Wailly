@@ -3,7 +3,7 @@ import { env } from 'prisma/config'
 import { PrismaClient } from '@prisma/client'
 import { PrismaMariaDb } from '@prisma/adapter-mariadb'
 
-const globalForPrisma = globalThis as unknown as { prisma: PrismaClient }
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 
 function createPrismaClient() {
   const adapter = new PrismaMariaDb({
@@ -21,6 +21,20 @@ function createPrismaClient() {
   })
 }
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient()
+let client: PrismaClient | undefined
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
+function getPrismaClient() {
+  if (client) return client
+  client = globalForPrisma.prisma ?? createPrismaClient()
+  if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = client
+  return client
+}
+
+// Initialisation paresseuse : le build n'a pas besoin des variables de base de données.
+export const prisma = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    const instance = getPrismaClient()
+    const value = Reflect.get(instance, prop)
+    return typeof value === 'function' ? value.bind(instance) : value
+  },
+})
