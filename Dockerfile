@@ -5,13 +5,19 @@ RUN npm ci
 
 FROM node:22-alpine AS builder
 WORKDIR /app
+# Variables de build surchargeables via --build-arg (valeurs de repli pour un build sans env)
+ARG DATABASE_URL=mysql://build:build@localhost:3306/build
+ARG DB_HOST=127.0.0.1
+ARG DB_PORT=3306
+ARG DB_USER=build
+ARG DB_PASSWORD=build
+ARG DB_NAME=build
+ARG RESEND_API_KEY=re_build_placeholder
+ARG SITE_URL=https://wailly-mylowann.fr
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN DATABASE_URL="mysql://build:build@localhost:3306/build" npx prisma generate
-RUN DATABASE_URL="mysql://build:build@localhost:3306/build" \
-    DB_HOST="127.0.0.1" DB_PORT="3306" DB_USER="build" DB_PASSWORD="build" DB_NAME="build" \
-    RESEND_API_KEY="re_build_placeholder" \
-    npm run build
+RUN npx prisma generate
+RUN npm run build
 
 FROM node:22-alpine AS runner
 WORKDIR /app
